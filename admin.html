@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROXY STORE - Admin Paneli</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <!-- Giriş Ekranı -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-lock"></i>
+                <h2>ROXY STORE Admin</h2>
+                <p>Yönetici girişi yapın</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> E-posta</label>
+                    <input type="email" id="email" class="form-control" placeholder="admin@roxy.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-key"></i> Şifre</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Beni hatırla
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                </button>
+                
+                <div class="login-footer">
+                    <a href="index.html" class="back-to-site">
+                        <i class="fas fa-arrow-left"></i> Ana Siteye Dön
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Başlangıçta gizli) -->
+    <div class="admin-container" id="adminContainer" style="display: none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    <span>ROXY STORE <strong>Admin</strong></span>
+                </div>
+                <nav class="admin-nav">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="#announcements" class="nav-link" data-section="announcements">
+                        <i class="fas fa-bullhorn"></i> Duyurular
+                    </a>
+                    <a href="#products" class="nav-link" data-section="products">
+                        <i class="fas fa-box"></i> İlanlar
+                    </a>
+                    <a href="#reviews" class="nav-link" data-section="reviews">
+                        <i class="fas fa-star"></i> Değerlendirmeler
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Hamitcan Aktas</span>
+                </div>
+                <button class="btn btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Çıkış
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <section class="admin-section active" id="dashboardSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                    <p>ROXY STORE genel istatistikler ve hızlı erişim</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card stat-primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Toplam İlan</h3>
+                            <span class="stat-number" id="totalProducts">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-success">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Değerlendirme</h3>
+                            <span class="stat-number" id="totalReviews">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Aktif Duyuru</h3>
+                            <span class="stat-number" id="activeAnnouncements">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card stat-danger">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Bekleyen Yanıt</h3>
+                            <span class="stat-number" id="pendingReplies">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h3>Hızlı İşlemler</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" data-section="announcements">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Yeni Duyuru</span>
+                        </button>
+                        <button class="action-btn" data-section="products">
+                            <i class="fas fa-box-open"></i>
+                            <span>İlan Ekle</span>
+                        </button>
+                        <button class="action-btn" data-section="reviews">
+                            <i class="fas fa-reply"></i>
+                            <span>Yanıt Yaz</span>
+                        </button>
+                        <button class="action-btn" onclick="syncData()">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Verileri Senkronize Et</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h3>Son Aktivite</h3>
+                    <div class="activity-list" id="activityList">
+                        <!-- Aktivite listesi buraya gelecek -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Announcements Section -->
+            <section class="admin-section" id="announcementsSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-bullhorn"></i> Duyuru Yönetimi</h2>
+                    <p>Site duyurularını oluşturun ve yönetin</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Yeni Duyuru Ekle</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="announcementForm">
+                            <div class="form-group">
+                                <label for="announcementTitle">Duyuru Başlığı</label>
+                                <input type="text" id="announcementTitle" class="form-control" placeholder="Örnek: Yılbaşı Kampanyası" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="announcementContent">Duyuru İçeriği</label>
+                                <textarea id="announcementContent" class="form-control" rows="4" placeholder="Duyuru detaylarını yazın..." required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="announcementType">Duyuru Türü</label>
+                                <select id="announcementType" class="form-control">
+                                    <option value="info">Bilgilendirme</option>
+                                    <option value="warning">Uyarı</option>
+                                    <option value="success">Kampanya</option>
+                                    <option value="danger">Önemli</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="announcementActive" checked>
+                                    <span class="checkmark"></span>
+                                    Duyuruyu aktif et
+                                </label>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Duyuruyu Kaydet
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="clearAnnouncementForm">
+                                    <i class="fas fa-times"></i> Temizle
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Mevcut Duyurular</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Durum</th>
+                                        <th>Başlık</th>
+                                        <th>Tür</th>
+                                        <th>Tarih</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="announcementsTable">
+                                    <!-- Duyurular buraya gelecek -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section class="admin-section" id="productsSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-box"></i> İlan Yönetimi</h2>
+                    <p>Ürün ve hizmet ilanlarınızı yönetin</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Yeni İlan Ekle</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="productForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productCategory">Kategori</label>
+                                    <select id="productCategory" class="form-control" required>
+                                        <option value="">Seçiniz</option>
+                                        <option value="virtual-numbers">Sanal Numaralar</option>
+                                        <option value="social-media">Sosyal Medya</option>
+                                        <option value="other">Diğer</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="productName">İlan Adı</label>
+                                    <input type="text" id="productName" class="form-control" placeholder="Örnek: WhatsApp Global Numara" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productPrice">Fiyat (₺)</label>
+                                    <input type="number" id="productPrice" class="form-control" placeholder="250" required min="0" step="1">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="productStatus">Durum</label>
+                                    <select id="productStatus" class="form-control">
+                                        <option value="active">Aktif</option>
+                                        <option value="inactive">Pasif</option>
+                                        <option value="out-of-stock">Stokta Yok</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productDescription">Açıklama</label>
+                                <textarea id="productDescription" class="form-control" rows="3" placeholder="İlan açıklamasını yazın..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productFeatures">Özellikler (Her satıra bir özellik)</label>
+                                <textarea id="productFeatures" class="form-control" rows="4" placeholder="✓ Global kullanım&#10;✓ 7/24 aktif&#10;✓ SMS alabilme"></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-plus-circle"></i> İlanı Ekle
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="clearProductForm">
+                                    <i class="fas fa-times"></i> Temizle
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <h3>Mevcut İlanlar</h3>
+                            <div class="filter-controls">
+                                <select id="categoryFilter" class="form-control">
+                                    <option value="">Tüm Kategoriler</option>
+                                    <option value="virtual-numbers">Sanal Numaralar</option>
+                                    <option value="social-media">Sosyal Medya</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Kategori</th>
+                                        <th>İlan Adı</th>
+                                        <th>Fiyat</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTable">
+                                    <!-- İlanlar buraya gelecek -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section class="admin-section" id="reviewsSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> Değerlendirme Yönetimi</h2>
+                    <p>Müşteri değerlendirmelerini görüntüleyin ve yönetin</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Tüm Değerlendirmeler</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-bar">
+                            <div class="filter-options">
+                                <button class="filter-btn active" data-filter="all">Tümü</button>
+                                <button class="filter-btn" data-filter="pending">Yanıt Bekleyen</button>
+                                <button class="filter-btn" data-filter="replied">Yanıtlanan</button>
+                            </div>
+                            <div class="search-box">
+                                <input type="text" id="reviewSearch" class="form-control" placeholder="İsim veya içerik ara...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="reviews-list" id="reviewsList">
+                            <!-- Değerlendirmeler buraya gelecek -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Modal -->
+        <div class="modal-overlay" id="editModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Düzenle</h3>
+                    <button class="close-modal" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <input type="hidden" id="editId">
+                        <input type="hidden" id="editType">
+                        
+                        <div id="editFormContent">
+                            <!-- Form içeriği dinamik olarak yüklenecek -->
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Kaydet</button>
+                            <button type="button" class="btn btn-secondary" id="cancelEdit">İptal</button>
